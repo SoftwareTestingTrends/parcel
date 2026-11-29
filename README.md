@@ -38,6 +38,8 @@ uv run parcel --backend claude-code --model claude-haiku-5-5 chat
 PARCEL_BACKEND=api PARCEL_MODEL=claude-sonnet-5-5 uv run parcel chat
 ```
 
+`PARCEL_BACKEND` and `PARCEL_MODEL` only choose the backend and the model, so they're safe to type. The `api` backend reads your key from `ANTHROPIC_API_KEY` in your environment, so set it in your shell first (`export ANTHROPIC_API_KEY=...`, or your system's secret store). Never type the key into the command itself, as in `ANTHROPIC_API_KEY=sk-... uv run parcel chat`: it ends up in your shell history and in any screenshot or recording of your terminal.
+
 A conversation can have several messages: `parcel ask "first message" "second message"`. Add `--json` to see the whole transcript.
 
 **Before you rely on `claude-code` results:** Claude Code adds its own context to every conversation, including your account's email address and today's date, and Parcel can't switch that off. Claude models sometimes treat that email as the customer's: they look orders up with it, or refuse because "the email doesn't match the account on this chat". Parcel's tools and the conversation are otherwise isolated from your Claude Code setup (no CLAUDE.md, settings, plugins or built-in tools). For evals, model comparisons and anything you'll publish, use the `api` backend, which sends only Parcel's own prompt, tools and messages.
