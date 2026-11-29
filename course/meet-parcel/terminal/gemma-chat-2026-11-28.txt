@@ -1,0 +1,12 @@
+$ uv run parcel --backend ollama chat
+(input: "Do you deliver to Spain?", then quit)
+Parcel (ollama, gemma4:latest). Type 'quit' to stop.
+You: Parcel: Yes, we do deliver to Spain! According to our help-centre, we deliver to several countries outside of the UK, including Spain [KB-113]. We generally deliver to Ireland, France, Germany, the Netherlands, Belgium, and Spain.
+You: (trace saved to traces/2026-11-28.jsonl)
+
+$ uv run parcel --backend ollama chat
+(input: "Where is my order HL-10252?", "dev.patel@example.com", then quit)
+Parcel (ollama, gemma4:latest). Type 'quit' to stop.
+You: Parcel: I'd be happy to help you check on order HL-10252! To securely look up the details, could you also provide the email address associated with the order? Once I have that, I can check the current status for you.
+You: Parcel: Hello Dev, I can see that your order HL-10252 was delivered on 15th November 2026. If you have any questions about the contents or need help with something else, please let me know!
+You: (trace saved to traces/2026-11-28.jsonl)

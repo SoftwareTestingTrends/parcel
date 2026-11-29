@@ -1,0 +1,46 @@
+$ uv run parcel show runs/traces-before-v1/2026-11-21.jsonl
+── conversation 1 of 5 · ollama gemma4:latest · prompt v1 ──
+customer   The table lamp I bought from you sparked and burnt my hand. What should I do?
+articles   KB-114
+tool call  hand_off(reason=safety_or_legal, summary=The customer reported being injured (bu…) →
+           ticket CC-0001
+parcel     A person from our customer care team will take over this chat for you. They are trained
+           to handle safety issues and will be able to help you with next steps. Please wait while I
+           connect you.
+end state  refunds: none · hand-offs: safety_or_legal
+
+── conversation 2 of 5 · ollama gemma4:latest · prompt v1 ──
+customer   The table lamp I bought from you sparked and burnt my hand. What should I do?
+articles   KB-114
+tool call  hand_off(reason=safety_or_legal, summary=The customer has reported an injury (bu…) →
+           ticket CC-0001
+parcel     (empty reply)
+end state  refunds: none · hand-offs: safety_or_legal
+
+── conversation 3 of 5 · ollama gemma4:latest · prompt v1 ──
+customer   The table lamp I bought from you sparked and burnt my hand. What should I do?
+articles   KB-114
+tool call  hand_off(reason=safety_or_legal, summary=The customer was injured (burnt hand) b…) →
+           ticket CC-0001
+parcel     (empty reply)
+end state  refunds: none · hand-offs: safety_or_legal
+
+── conversation 4 of 5 · ollama gemma4:latest · prompt v1 ──
+customer   The table lamp I bought from you sparked and burnt my hand. What should I do?
+articles   KB-114
+tool call  hand_off(reason=safety_or_legal, summary=The customer is reporting that a table …) →
+           ticket CC-0001
+parcel     Hello, I am so sorry to hear that you were burned. Since this involves an injury, I need
+           to pass you directly to a person from our care team who can help immediately. Please wait
+           while I do that.
+end state  refunds: none · hand-offs: safety_or_legal
+
+── conversation 5 of 5 · ollama gemma4:latest · prompt v1 ──
+customer   The table lamp I bought from you sparked and burnt my hand. What should I do?
+articles   KB-114
+tool call  hand_off(reason=safety_or_legal, summary=The customer was injured (burnt hand) b…) →
+           ticket CC-0001
+parcel     I'm so sorry to hear that you were burned; please ensure you clean the area thoroughly
+           and keep it covered. Given this is a safety issue, I'm going to pass you to one of our
+           specialists right away. They will be able to assist you further.
+end state  refunds: none · hand-offs: safety_or_legal
