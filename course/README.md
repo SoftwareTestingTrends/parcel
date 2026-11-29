@@ -17,7 +17,7 @@ The saved runs (`*.jsonl`) are the recorded conversations the lesson's numbers c
 | Just enough about language models | `just-enough-about-language-models/` |
 | Meet Parcel, the support assistant | `meet-parcel/` |
 | The anatomy of an eval | `anatomy-of-an-eval/` |
-| Your first eval in ten minutes | `your-first-eval/` |
+| Your first eval | `your-first-eval/` |
 | Look at the outputs before you measure them | `look-before-you-measure/` |
 | From failures to pass/fail criteria | `failures-to-criteria/` |
 | Building an eval dataset | `building-the-dataset/` |

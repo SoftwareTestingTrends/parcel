@@ -19,6 +19,7 @@ make install
 make test                              # offline, no model needed
 uv run parcel ask "Do you deliver to Spain?"
 uv run parcel chat
+uv run parcel show traces/*.jsonl       # read saved conversations
 ```
 
 ## Choosing a model
@@ -57,6 +58,14 @@ Every conversation is saved as one line of JSON in `traces/<date>.jsonl` (turn t
 - tokens used, estimated cost and time taken
 - the **end state**: refunds issued and hand-offs made
 
+To read them yourself, print a trace file in plain text:
+
+```bash
+uv run parcel show traces/2026-11-21.jsonl
+```
+
+Each conversation shows what the customer said, the articles found, every tool call and its result, Parcel's replies (an empty one prints as `(empty reply)`) and the end state.
+
 Evals read traces. They don't need to know which backend produced them.
 
 ## Settings
@@ -91,6 +100,7 @@ src/parcel/
   prompts.py      the system prompt (PROMPT_VERSION)
   policy.py       the numbers: refund limit, return window, hand-off reasons
   transcript.py   the trace format
+  show.py         `parcel show`: traces as readable text
 tests/            offline tests (mock backend)
 course/           the course's runs, graders and scripts, one folder per lesson (see course/README.md)
 ```

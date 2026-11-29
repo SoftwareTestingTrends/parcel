@@ -1,4 +1,5 @@
-"""Command line: `parcel ask "question"` for one message, `parcel chat` to talk."""
+"""Command line: `parcel ask "question"` for one message, `parcel chat` to talk,
+`parcel show traces/<date>.jsonl` to read saved conversations."""
 
 import argparse
 import json
@@ -6,6 +7,7 @@ import sys
 
 from .assistant import Parcel
 from .config import BACKENDS, Settings
+from .show import show
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -20,11 +22,17 @@ def build_parser() -> argparse.ArgumentParser:
     ask.add_argument("messages", nargs="+", help="each argument is one customer message")
     ask.add_argument("--json", action="store_true", help="print the whole transcript as JSON")
     sub.add_parser("chat", help="talk to Parcel in the terminal")
+    show_cmd = sub.add_parser("show", help="print saved traces in a readable form")
+    show_cmd.add_argument("files", nargs="+", help="trace files, e.g. traces/2026-11-21.jsonl")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "show":
+        # Reading traces needs no model and starts no conversation, so nothing is saved.
+        print(show(args.files))
+        return 0
     settings = Settings.from_env(
         backend=args.backend, model=args.model, temperature=args.temperature, seed=args.seed
     )
