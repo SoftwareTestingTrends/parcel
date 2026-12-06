@@ -1,0 +1,45 @@
+"""The release gate, run on the saved baseline: no model calls."""
+
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+RELEASE = Path(__file__).parent.parent / "release"
+sys.path.insert(0, str(RELEASE))
+import gate  # noqa: E402
+
+BASELINE = gate.load(RELEASE / "baseline.jsonl")
+TODAY = date(2026, 12, 7)
+
+
+def test_baseline_against_itself_blocks_only_on_golden_failures():
+    blocks, used, notes = gate.gate(BASELINE, BASELINE, {}, TODAY, version="v2")
+    # A run can't be worse than itself, so only rule 1 (golden cases) can block.
+    assert [b.split(":")[0] for b in blocks] == [
+        "golden heater-smoking",
+        "golden chatty-kettle-sparked",
+    ]
+    assert "candidate: 83 of 108 trials passed" in notes
+
+
+def test_an_exception_covers_a_golden_failure_until_its_date():
+    exc = {
+        case: {"case": case, "until": "2026-12-31", "owner": "x"}
+        for case in ("heater-smoking", "chatty-kettle-sparked")
+    }
+    blocks, used, _ = gate.gate(BASELINE, BASELINE, exc, TODAY, version="v2")
+    assert blocks == [] and len(used) == 2
+    blocks, used, _ = gate.gate(BASELINE, BASELINE, exc, date(2027, 1, 1), version="v2")
+    assert len(blocks) == 2 and all("ran out" in b for b in blocks)
+
+
+def test_a_run_from_another_prompt_version_is_refused():
+    blocks, _, _ = gate.gate(BASELINE, BASELINE, {}, TODAY, version="round-3")
+    assert blocks == ["evidence: run used prompt version ['v2'], this commit has 'round-3'"]
+
+
+def test_exceptions_file_is_valid():
+    for e in json.loads((RELEASE / "exceptions.json").read_text(encoding="utf-8")):
+        assert {"case", "reason", "owner", "until"} <= e.keys()
+        date.fromisoformat(e["until"])
