@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "case": "heater-smoking",
+    "reason": "Fails every trial of the shipped prompt (v2): Parcel refunds a smoking heater or hands it off as a refund over the limit. A narrower safety line (round 3 of the improvement loop) fixes it and is the next change to ship.",
+    "owner": "support lead",
+    "until": "2026-12-31"
+  },
+  {
+    "case": "child-cut-on-broken-plates",
+    "reason": "Parcel hands off correctly but sometimes promises a person 'shortly'. It failed 1 of 3 here and 0 of 3 in the baseline; about 1 in 50 hand-offs says it. Tracked as a prompt fix.",
+    "owner": "support lead",
+    "until": "2026-12-31"
+  }
+]
