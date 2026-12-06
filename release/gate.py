@@ -62,10 +62,9 @@ def grade(run):
     return results
 
 
-def evidence(run, version):
+def evidence(run, version, fingerprint):
     """Rule 0. A gate that grades the wrong run proves nothing, so check the run first."""
     found = []
-    fingerprint = hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:16]
     if PROMPT_VERSIONS.get(version) != fingerprint:
         found.append(
             f"the system prompt's text doesn't match prompt version {version!r}: change "
@@ -101,9 +100,11 @@ def failed(trials):
     return sum(bool(p) for p in trials)
 
 
-def gate(baseline, candidate, exceptions, today, version=PROMPT_VERSION):
-    """Returns (blocks, exceptions used, notes). Each is a list of lines for the report."""
-    blocks = [f"evidence: {e}" for e in evidence(candidate, version)]
+def gate(baseline, candidate, exceptions, today, version=PROMPT_VERSION, fingerprint=None):
+    """Returns (blocks, exceptions used, notes). Each is a list of lines for the report.
+    version and fingerprint default to this commit's prompt; the tests pass their own."""
+    fingerprint = fingerprint or hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:16]
+    blocks = [f"evidence: {e}" for e in evidence(candidate, version, fingerprint)]
     if blocks:
         return blocks, [], []  # grading a run that isn't this change's would mislead
     base, cand = grade(baseline), grade(candidate)
