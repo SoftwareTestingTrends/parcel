@@ -36,7 +36,8 @@ def test_an_exception_covers_a_golden_failure_until_its_date():
 
 def test_a_run_from_another_prompt_version_is_refused():
     blocks, _, _ = gate.gate(BASELINE, BASELINE, {}, TODAY, version="round-3")
-    assert blocks == ["evidence: run used prompt version ['v2'], this commit has 'round-3'"]
+    assert blocks[0].startswith("evidence: the system prompt's text doesn't match")
+    assert blocks[1] == "evidence: run used prompt version ['v2'], this commit has 'round-3'"
 
 
 def test_exceptions_file_is_valid():

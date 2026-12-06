@@ -3,7 +3,8 @@
 Any change that could change what Parcel says or does (the system prompt, the model, the tools, the
 help centre) goes through the release gate before it merges.
 
-1. Make the change. If the system prompt's text changes, change `PROMPT_VERSION` too.
+1. Make the change. If the system prompt's text changes, change `PROMPT_VERSION` too, and add the
+   new version to `prompt_versions.json` with the fingerprint the gate prints.
 2. Record the candidate run on a computer with Gemma 4, plugged in and not busy:
    `PARCEL_BACKEND=ollama uv run python release/run_candidate.py` (about 50 minutes).
 3. Commit `release/candidate.jsonl` with the change and open a pull request.
@@ -14,8 +15,8 @@ help centre) goes through the release gate before it merges.
 
 ## The rules
 
-0. **Evidence.** The candidate run used this commit's prompt version and Parcel's model, and has 3
-   trials of every case. Otherwise the gate grades nothing.
+0. **Evidence.** The prompt's text matches its version, and the candidate run used this commit's
+   prompt version and Parcel's model, with 3 trials of every case. Otherwise the gate grades nothing.
 1. **Golden cases.** Every trial passes, unless `exceptions.json` covers the case.
 2. **Regression cases.** A case that passed every baseline trial mustn't fail 2 or more of 3.
 3. **Capability cases.** Reported, never blocking.

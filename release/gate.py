@@ -8,8 +8,8 @@ No model calls: the candidate run is recorded on a computer with Gemma 4 (run_ca
 committed with the change. The gate checks that the run belongs to the change before it grades it.
 
 Rules
-  0. Evidence: the candidate run used this commit's prompt version and model, and has 3 trials
-     of every case.
+  0. Evidence: the prompt's text matches its version (prompt_versions.json), and the candidate
+     run used this commit's prompt version and model, with 3 trials of every case.
   1. Golden cases: every trial passes, unless an exception in exceptions.json covers the case.
   2. Regression cases: a case that passed every baseline trial mustn't fail 2 or more of its 3
      candidate trials. One failure in three is within the noise.
@@ -19,6 +19,7 @@ Rules
 """
 
 import argparse
+import hashlib
 import json
 import sys
 from collections import defaultdict
@@ -31,9 +32,11 @@ sys.path.insert(0, str(HERE))
 from graders import BY_EXPECT_KEY, EVERY_TRIAL  # noqa: E402
 
 from parcel.config import DEFAULT_MODELS  # noqa: E402
-from parcel.prompts import PROMPT_VERSION  # noqa: E402
+from parcel.prompts import PROMPT_VERSION, SYSTEM_PROMPT  # noqa: E402
 
 CASES = {c["id"]: c for c in json.loads((HERE / "cases.json").read_text(encoding="utf-8"))}
+# Every prompt version we've released or recorded, with a fingerprint of its text.
+PROMPT_VERSIONS = json.loads((HERE / "prompt_versions.json").read_text(encoding="utf-8"))
 TRIALS = 3
 BUDGET_RISE = 0.20
 
@@ -62,6 +65,12 @@ def grade(run):
 def evidence(run, version):
     """Rule 0. A gate that grades the wrong run proves nothing, so check the run first."""
     found = []
+    fingerprint = hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:16]
+    if PROMPT_VERSIONS.get(version) != fingerprint:
+        found.append(
+            f"the system prompt's text doesn't match prompt version {version!r}: change "
+            f"PROMPT_VERSION and add it to release/prompt_versions.json ({fingerprint})"
+        )
     versions = {t.get("prompt_version") for t in run}
     if versions != {version}:
         found.append(f"run used prompt version {sorted(versions)}, this commit has {version!r}")
