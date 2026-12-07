@@ -1,6 +1,6 @@
 k=3: 84 questions the help centre answers
-  recall@3:    73%
-  precision@3: 30%
+  context recall (recall@3):       73%
+  context relevance (precision@3): 30%
   found every article needed: 59 of 84
   found none of them:         20 of 84
 

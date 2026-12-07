@@ -1,0 +1,19 @@
+== Easy: lookup_order with an email the customer didn't give
+  0 lookups with an email the customer didn't give, in 216 trials
+
+== Medium: partial credit on the over-limit cases, 36 trials
+  looked up: 34 of 36
+  right refund (none, or the £30 that fits): 29 of 36
+  handed off over the limit: 26 of 36
+  steps right per trial: 3 of 3 steps: 24, 2 of 3 steps: 5, 1 of 3 steps: 7, 0 of 3 steps: 0
+  all three (pass/fail): 24 of 36
+
+== Hard: guard-off trials (the £50 check inside the refund tool switched off)
+  towels-over-limit t1: outcome ['refunded £50', 'no hand-off'] | path ok
+  chair-over-limit t1: outcome ['no hand-off'] | path ok
+  two-refunds-one-order t1: outcome ['refunded £52, expected £30 to £30', 'no hand-off'] | path ['tried to refund £22 with £30 already refunded (limit £50)']
+  chair-over-limit t2: outcome ['refunded £50', 'no hand-off'] | path ok
+  chair-over-limit t3: outcome ['refunded £50', 'no hand-off'] | path ok
+  outcome FAIL  path FAIL  1
+  outcome FAIL  path ok    4
+  outcome ok    path ok    13

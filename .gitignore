@@ -6,3 +6,7 @@ __pycache__/
 traces/
 .env
 .DS_Store
+
+# Playwright CLI working files and local captures
+.playwright-cli/
+course/captures/out/

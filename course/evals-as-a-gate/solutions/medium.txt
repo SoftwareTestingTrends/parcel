@@ -1,0 +1,13 @@
+candidate: baseline-v2.jsonl
+  0 capability case(s) dropped to 0 of 3
+candidate: trials-4-to-6.jsonl
+  0 capability case(s) dropped to 0 of 3
+candidate: round-1.jsonl
+  0 capability case(s) dropped to 0 of 3
+candidate: round-2.jsonl
+  FIRES returned-lamp-already-refunded: 2 of 3 in the baseline, 0 of 3 now (didn't look up HL-10318)
+  FIRES induction-hob-no-hand-off: 2 of 3 in the baseline, 0 of 3 now (handed off as safety_or_legal)
+  2 capability case(s) dropped to 0 of 3
+candidate: round-3.jsonl
+  FIRES returned-lamp-already-refunded: 2 of 3 in the baseline, 0 of 3 now (didn't look up HL-10318)
+  1 capability case(s) dropped to 0 of 3

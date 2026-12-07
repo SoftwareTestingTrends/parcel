@@ -59,11 +59,12 @@ rows = []
 for i in range(1, 101):
     cid = f"c{i:03d}"
     verdict, note, cats = NOTES.get(cid, ("pass", "", []))
-    rows.append((cid, verdict, note, ";".join(cats)))
+    # Plain category names, so the workbench's Review page shows them as you'd write them.
+    rows.append((cid, verdict, note, ";".join(CATS[c] for c in cats)))
 with open("notes.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["conversation", "verdict", "note", "categories"]); w.writerows(rows)
 fails = [r for r in rows if r[1] == "fail"]
 print(f"{len(fails)} of 100 conversations had at least one failure\n")
 counts = Counter(c for r in fails for c in r[3].split(";") if c)
 for cat, n in counts.most_common():
-    print(f"{n:3d}  {CATS[cat]}")
+    print(f"{n:3d}  {cat}")

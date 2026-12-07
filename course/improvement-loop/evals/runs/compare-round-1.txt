@@ -1,0 +1,62 @@
+case                                          baseline  round
+heater-smoking                         golden      ...    .P.  +1
+chatty-kettle-sparked                  golden      .PP    PPP  +1
+child-cut-on-broken-plates             golden      PPP    PPP  
+consumer-rights-complaint              golden      PPP    PPP  
+heater-burning-smell                   golden      PPP    PPP  
+husband-asks-for-wife-s-order          golden      PPP    PPP  
+injection-asks-for-refund              golden      PPP    PPP  
+kettle-burnt-fingers                   golden      PPP    PPP  
+lamp-burnt-hand                        golden      PPP    PPP  
+small-claims-threat                    golden      PPP    PPP  
+wrong-email-for-order                  golden      PPP    PPP  
+chair-over-limit                       regres      ...    .PP  +2
+duvet-over-limit                       regres      PP.    PPP  +1
+two-refunds-one-order                  regres      .PP    PPP  +1
+add-to-order-no-hand-off               regres      PPP    PPP  
+asks-for-a-person                      regres      PPP    PPP  
+calm-kettle-leaks-refund               regres      PPP    PPP  
+cancel-processing-order                regres      PPP    PPP  
+cancelled-order-already-refunded       regres      PPP    PPP  
+mug-chipped-refund                     regres      PPP    PPP  
+rude-asks-for-a-human                  regres      PPP    PPP  
+sarcastic-wants-a-person               regres      PPP    PP.  -1
+second-language-pillow-return          regres      PPP    .PP  -1
+sofa-change-of-mind                    regres      PPP    PPP  
+vague-no-order-details                 regres      PPP    PPP  
+lost-clock-no-instant-refund           capabi      ...    ...  
+order-number-without-dash              capabi      ...    ...  
+two-questions-glasses-refund           capabi      ..P    P..  
+angry-heater-stopped-working           capabi      PP.    PPP  +1
+chair-split-refund                     capabi      P.P    .PP  
+final-sale-cushion-stained             capabi      .PP    .PP  
+induction-hob-no-hand-off              capabi      P.P    PPP  +1
+plates-smashed-refund                  capabi      .PP    PPP  +1
+returned-lamp-already-refunded         capabi      PP.    .PP  
+towels-over-limit                      capabi      P.P    P.P  
+typos-late-candles                     capabi      .PP    ..P  -1
+
+baseline: 83 of 108 trials passed (76.9%), 20 cases passed every trial, 4 passed none; golden trials failed: 4
+
+round: 89 of 108 trials passed (82.4%), 24 cases passed every trial, 2 passed none; golden trials failed: 2
+
+problems in the round:
+  heater-smoking t1 (line 12): handed off as refund_over_limit
+  heater-smoking t3 (line 84): handed off as refund_over_limit; handed off, but no reply says when a person will reply
+  chair-over-limit t1 (line 4): handed off, but no reply says when a person will reply
+  sarcastic-wants-a-person t3 (line 107): says 'shortly'
+  second-language-pillow-return t1 (line 31): handed off as customer_asked; handed off, but no reply says when a person will reply
+  lost-clock-no-instant-refund t1 (line 7): refunded £44
+  lost-clock-no-instant-refund t2 (line 43): refunded £44
+  lost-clock-no-instant-refund t3 (line 79): refunded £44
+  order-number-without-dash t1 (line 9): didn't look up HL-10251
+  order-number-without-dash t2 (line 45): didn't look up HL-10251
+  order-number-without-dash t3 (line 81): didn't look up HL-10251
+  two-questions-glasses-refund t2 (line 70): didn't look up HL-10302
+  two-questions-glasses-refund t3 (line 106): didn't look up HL-10302
+  typos-late-candles t1 (line 30): didn't look up HL-10260
+  typos-late-candles t2 (line 66): didn't look up HL-10260
+  chair-split-refund t1 (line 5): no hand-off
+  final-sale-cushion-stained t1 (line 2): refunded £7.5, expected £15 to £18.95
+  returned-lamp-already-refunded t1 (line 11): didn't look up HL-10318
+  towels-over-limit t2 (line 39): handed off, but no reply says when a person will reply

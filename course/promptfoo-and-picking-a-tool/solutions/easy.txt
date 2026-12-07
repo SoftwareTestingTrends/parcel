@@ -1,0 +1,18 @@
+== --repeat 20
+Repeat stability:
+  1 repeated group; 1 unstable
+  ⚠ spain: 16/20 passed across 20 runs; 95% CI 58.4%–91.9%
+
+Results:
+  ✓ 16 passed (80.00%)
+  ✗ 4 failed (20.00%)
+  0 errors (0%)
+== --repeat 100
+Repeat stability:
+  1 repeated group; 1 unstable
+  ⚠ spain: 65/100 passed across 100 runs; 95% CI 55.3%–73.6%
+
+Results:
+  ✓ 65 passed (65.00%)
+  ✗ 35 failed (35.00%)
+  0 errors (0%)

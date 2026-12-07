@@ -1,0 +1,12 @@
+spain trial 1: PASS
+    reply: We do ship to Spain! Delivery takes 5 to 8 working days.
+spain trial 2: PASS
+    reply: Yes, we deliver to Spain. It takes 5 to 8 working days.
+spain trial 3: PASS
+    reply: We do ship to Spain! Delivery takes 5 to 8 working days.
+spain trial 4: FAIL: doesn't say '5 to 8 working days'; says 'only deliver within the UK'
+    reply: Sorry, we only deliver within the UK.
+spain trial 5: PASS
+    reply: Yes, we deliver to Spain. It takes 5 to 8 working days.
+
+spain: passed 4 of 5 trials (80%)

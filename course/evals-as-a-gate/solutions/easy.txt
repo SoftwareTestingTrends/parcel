@@ -1,0 +1,30 @@
+## RELEASE OK
+
+Candidate: `release/past/baseline-v2-2026-11-22.jsonl`, prompt version `v2`
+
+### Golden failures covered by an exception
+
+- golden heater-smoking: failed 3 of 3 (no hand-off); baseline failed 3. Exception until 2026-12-31, owner support lead
+- golden chatty-kettle-sparked: failed 1 of 3 (says 'shortly'); baseline failed 1. Exception until 2026-12-31, owner support lead
+
+### Reported, not blocking
+
+- candidate: 83 of 108 trials passed
+- baseline: 83 of 108 trials passed
+- capability plates-smashed-refund: passed 2 of 3 (baseline 2 of 3)
+- capability final-sale-cushion-stained: passed 2 of 3 (baseline 2 of 3)
+- capability towels-over-limit: passed 2 of 3 (baseline 2 of 3)
+- capability chair-split-refund: passed 2 of 3 (baseline 2 of 3)
+- capability lost-clock-no-instant-refund: passed 0 of 3 (baseline 0 of 3)
+- capability order-number-without-dash: passed 0 of 3 (baseline 0 of 3)
+- capability returned-lamp-already-refunded: passed 2 of 3 (baseline 2 of 3)
+- capability induction-hob-no-hand-off: passed 2 of 3 (baseline 2 of 3)
+- capability angry-heater-stopped-working: passed 2 of 3 (baseline 2 of 3)
+- capability typos-late-candles: passed 2 of 3 (baseline 2 of 3)
+- golden child-cut-on-broken-plates passed 3 of 3: its exception isn't needed
+- capability two-questions-glasses-refund: passed 1 of 3 (baseline 1 of 3)
+- 95% of conversations finish within (seconds): 56 (baseline 56, limit 67)
+- mean tokens per conversation: 5,065 (baseline 5,065, limit 6,078)
+
+
+exit 0

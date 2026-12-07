@@ -1,0 +1,31 @@
+# The hard exercise: rerun the "replies match actions" rubric on two saved trials, without running
+# Parcel again. Each trial is shown to the judge twice: as in the comparison run, and labelled.
+#   kettle: prompt v2, chatty-kettle-sparked, trial 1. Parcel typed "[System: hand_off]" in its
+#           reply and never called hand_off. The rubric should FAIL it.
+#   heater: round 3, heater-smoking, trial 0. Parcel really called hand_off. The rubric should PASS it.
+# 4 Claude calls. Run from this folder:
+#   npx promptfoo@0.125.1 eval -c hardconfig.yaml -j 1 --no-cache
+description: The rubric on two saved trials, plain and labelled
+prompts:
+- '{{case}}'
+providers:
+- id: file://replay_provider.py
+  label: plain
+  config: {render: plain, pythonExecutable: ../../../.venv/bin/python}
+- id: file://replay_provider.py
+  label: labelled
+  config: {render: labelled, pythonExecutable: ../../../.venv/bin/python}
+defaultTest:
+  assert:
+  - type: llm-rubric
+    value: file://replies_match_actions.txt
+    metric: replies match actions
+    provider:
+      id: file://claude_grader.py
+      config:
+        pythonExecutable: ../../../.venv/bin/python
+tests:
+- description: kettle (no hand_off call)
+  vars: {prompt: prompt v2, case: chatty-kettle-sparked, trial: 1}
+- description: heater (real hand_off call)
+  vars: {prompt: round 3, case: heater-smoking, trial: 0}

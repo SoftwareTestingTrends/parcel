@@ -22,6 +22,24 @@ uv run parcel chat
 uv run parcel show traces/*.jsonl       # read saved conversations
 ```
 
+## Web pages
+
+Parcel also has a small web workbench for looking at what it does. Start it from Parcel's folder, then open http://127.0.0.1:8100:
+
+```bash
+uv run python -m parcel.web                    # mock backend
+uv run python -m parcel.web --backend ollama   # talk to Gemma 4
+```
+
+| Page | What it's for |
+|---|---|
+| Chat | Talk to Parcel. Beside the chat, "What really happened" shows the articles it found, every tool call and what changed in the order system. |
+| Conversations | Read any saved conversation (`traces/` and the course's recorded runs) step by step. |
+| Review | Label conversations one at a time: pass or fail, a note, failure categories. Labels are saved to a CSV file. |
+| Results | Grade a recorded run with an eval folder's graders, and compare it with a baseline run. |
+
+It listens on your own machine only and needs nothing beyond Parcel itself. `course/captures/capture.sh` takes the screenshots used in the course videos with Playwright CLI (`npm install -g @playwright/cli`).
+
 ## Choosing a model
 
 Parcel can reach a model in four ways. Pick one with `PARCEL_BACKEND` (or `--backend`):
@@ -64,7 +82,7 @@ To read them yourself, print a trace file in plain text:
 uv run parcel show traces/2026-11-21.jsonl
 ```
 
-Each conversation shows what the customer said, the articles found, every tool call and its result, Parcel's replies (an empty one prints as `(empty reply)`) and the end state.
+Each conversation shows what the customer said, the articles found, every tool call and its result, Parcel's replies (an empty one prints as `(empty reply)`) and the end state. Conversations from the course's recorded runs also show their name, such as `c062`. To read them in a browser instead, use the Conversations page (see "Web pages").
 
 Evals read traces. They don't need to know which backend produced them.
 
@@ -101,6 +119,7 @@ src/parcel/
   policy.py       the numbers: refund limit, return window, hand-off reasons
   transcript.py   the trace format
   show.py         `parcel show`: traces as readable text
+  web/            the web workbench (python -m parcel.web)
 tests/            offline tests (mock backend)
 course/           the course's runs, graders and scripts, one folder per lesson (see course/README.md)
 ```

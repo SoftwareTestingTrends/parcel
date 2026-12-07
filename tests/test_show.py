@@ -51,3 +51,8 @@ def test_show_reads_a_trace_file(tmp_path, capsys):
     assert main(["show", str(path)]) == 0
     out = capsys.readouterr().out
     assert "conversation 1 of 2" in out and "conversation 2 of 2" in out
+
+
+def test_a_named_conversation_shows_its_name():
+    text = format_trace({**TRACE, "conversation": "c062"}, 62, 100)
+    assert "conversation 62 of 100 (c062) · ollama" in text

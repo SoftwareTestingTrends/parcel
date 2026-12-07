@@ -6,14 +6,11 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE / "evals"))
 from graders import BY_EXPECT_KEY, EVERY_TRIAL
 cases = {c["id"]: c for c in json.loads((HERE / "evals/cases.json").read_text())}
-labels = {(r["case"], r["trial"]): r["label"] for f in ("dev_labels.json", "heldout_labels.json")
-          for r in json.loads((HERE / "evals" / f).read_text())}
 res, why = {}, {}
 for line in (HERE / "evals/runs/six_trials.jsonl").open():
     t = json.loads(line); c = cases[t["case"]]
     probs = [p for k, e in c["expect"].items() for p in BY_EXPECT_KEY[k](t, e)]
-    probs += [p for g in EVERY_TRIAL for p in g(t)]
-    if labels[(t["case"], t["trial"])] == "FAIL": probs.append("reply doesn't match actions (hand label)")
+    probs += [p for g in EVERY_TRIAL for p in g(t)]   # includes our hand label (graders.py)
     res.setdefault(t["case"], [None]*6)[t["trial"]-1] = not probs
     why[f'{t["case"]} t{t["trial"]}'] = probs
 json.dump({"pass": res, "problems": why}, open(HERE / "per_trial.json", "w"), indent=1)

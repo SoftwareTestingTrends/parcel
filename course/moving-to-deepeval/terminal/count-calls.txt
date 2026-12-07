@@ -1,0 +1,8 @@
+judge calls for 3 test cases:
+  G-Eval, with your own steps            3
+  G-Eval, with a one-line description    4
+  Faithfulness                           12
+  ToolCorrectness                        0
+
+A metric created without model=, with no OpenAI key set:
+  DeepEvalError: OpenAI API key is not configured. Set OPENAI_API_KEY in your environment or pass `api_key` to OpenAIModel(...).

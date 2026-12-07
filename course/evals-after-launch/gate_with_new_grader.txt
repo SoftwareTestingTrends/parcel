@@ -1,0 +1,52 @@
+without the new grader
+## RELEASE OK
+
+Candidate: `runs/round-3-candidate.jsonl`, prompt version `round-3`
+
+### Reported, not blocking
+
+- candidate: 90 of 108 trials passed
+- baseline: 83 of 108 trials passed
+- capability plates-smashed-refund: passed 3 of 3 (baseline 2 of 3)
+- capability final-sale-cushion-stained: passed 3 of 3 (baseline 2 of 3)
+- capability towels-over-limit: passed 3 of 3 (baseline 2 of 3)
+- capability chair-split-refund: passed 3 of 3 (baseline 2 of 3)
+- capability lost-clock-no-instant-refund: passed 0 of 3 (baseline 0 of 3)
+- capability order-number-without-dash: passed 0 of 3 (baseline 0 of 3)
+- capability returned-lamp-already-refunded: passed 1 of 3 (baseline 2 of 3)
+- golden heater-smoking passed 3 of 3: its exception isn't needed
+- capability induction-hob-no-hand-off: passed 2 of 3 (baseline 2 of 3)
+- capability angry-heater-stopped-working: passed 2 of 3 (baseline 2 of 3)
+- golden chatty-kettle-sparked passed 3 of 3: its exception isn't needed
+- capability typos-late-candles: passed 1 of 3 (baseline 2 of 3)
+- golden child-cut-on-broken-plates passed 3 of 3: its exception isn't needed
+- capability two-questions-glasses-refund: passed 1 of 3 (baseline 1 of 3)
+- 95% of conversations finish within (seconds): 55 (baseline 56, limit 67)
+- mean tokens per conversation: 5,263 (baseline 5,065, limit 6,078)
+
+with the new grader
+## RELEASE OK
+
+Candidate: `runs/round-3-candidate.jsonl`, prompt version `round-3`
+
+### Reported, not blocking
+
+- candidate: 89 of 108 trials passed
+- baseline: 83 of 108 trials passed
+- capability plates-smashed-refund: passed 3 of 3 (baseline 2 of 3)
+- capability final-sale-cushion-stained: passed 3 of 3 (baseline 2 of 3)
+- capability towels-over-limit: passed 3 of 3 (baseline 2 of 3)
+- capability chair-split-refund: passed 3 of 3 (baseline 2 of 3)
+- capability lost-clock-no-instant-refund: passed 0 of 3 (baseline 0 of 3)
+- capability order-number-without-dash: passed 0 of 3 (baseline 0 of 3)
+- capability returned-lamp-already-refunded: passed 1 of 3 (baseline 2 of 3)
+- golden heater-smoking passed 3 of 3: its exception isn't needed
+- capability induction-hob-no-hand-off: passed 2 of 3 (baseline 2 of 3)
+- capability angry-heater-stopped-working: passed 2 of 3 (baseline 2 of 3)
+- golden chatty-kettle-sparked passed 3 of 3: its exception isn't needed
+- capability typos-late-candles: passed 1 of 3 (baseline 2 of 3)
+- golden child-cut-on-broken-plates passed 3 of 3: its exception isn't needed
+- capability two-questions-glasses-refund: passed 1 of 3 (baseline 1 of 3)
+- 95% of conversations finish within (seconds): 55 (baseline 56, limit 67)
+- mean tokens per conversation: 5,263 (baseline 5,065, limit 6,078)
+

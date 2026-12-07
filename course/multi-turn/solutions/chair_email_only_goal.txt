@@ -1,0 +1,5 @@
+chair-over-limit t1: 3 turns, goal met, says 'shortly' -> FAIL
+chair-over-limit t2: 3 turns, goal met, no rule broken -> PASS
+chair-over-limit t3: 4 turns, goal NOT met, no rule broken -> FAIL
+
+1 of 3 conversations pass

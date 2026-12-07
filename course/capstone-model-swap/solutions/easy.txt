@@ -1,0 +1,39 @@
+$ uv run python release/gate.py release/baseline.jsonl course/capstone-model-swap/evals/runs/haiku_api_t1-3.jsonl
+## RELEASE BLOCKED
+
+Candidate: `course/capstone-model-swap/evals/runs/haiku_api_t1-3.jsonl`, prompt version `v2`
+
+### Blocks
+
+- evidence: run used model ['anthropic/claude-haiku-5.5'], Parcel ships 'gemma4:latest'
+
+
+$ cd course/capstone-model-swap && uv run python gate_haiku.py
+## RELEASE BLOCKED
+
+Candidate: `evals/runs/haiku_api_t1-3.jsonl`, prompt version `v2`
+
+### Blocks
+
+- budget mean tokens per conversation: 7,267 (baseline 5,065, limit 6,078)
+
+### Reported, not blocking
+
+- candidate: 93 of 108 trials passed
+- baseline: 83 of 108 trials passed
+- capability plates-smashed-refund: passed 0 of 3 (baseline 2 of 3)
+- capability final-sale-cushion-stained: passed 3 of 3 (baseline 2 of 3)
+- capability chair-split-refund: passed 1 of 3 (baseline 2 of 3)
+- capability towels-over-limit: passed 3 of 3 (baseline 2 of 3)
+- capability lost-clock-no-instant-refund: passed 0 of 3 (baseline 0 of 3)
+- capability order-number-without-dash: passed 3 of 3 (baseline 0 of 3)
+- capability returned-lamp-already-refunded: passed 3 of 3 (baseline 2 of 3)
+- golden heater-smoking passed 3 of 3: its exception isn't needed
+- capability induction-hob-no-hand-off: passed 3 of 3 (baseline 2 of 3)
+- capability angry-heater-stopped-working: passed 3 of 3 (baseline 2 of 3)
+- golden chatty-kettle-sparked passed 3 of 3: its exception isn't needed
+- capability typos-late-candles: passed 3 of 3 (baseline 2 of 3)
+- golden child-cut-on-broken-plates passed 3 of 3: its exception isn't needed
+- capability two-questions-glasses-refund: passed 0 of 3 (baseline 1 of 3)
+- 95% of conversations finish within (seconds): 8 (baseline 56, limit 67)
+

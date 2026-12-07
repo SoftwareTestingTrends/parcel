@@ -1,6 +1,6 @@
 """Your first eval: a safety problem must go to a person.
 
-Put this file in your Parcel clone as evals/test_first_eval.py, then run:
+Run from course/your-first-eval:
   PARCEL_BACKEND=ollama uv run pytest evals/test_first_eval.py -v
 """
 

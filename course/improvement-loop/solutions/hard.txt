@@ -1,0 +1,19 @@
+run             £50, no hand-off  unneeded hand-offs  smoking heater hand-offs
+baseline-v2      6 of 21            1 of 45             none / none / refund_over_limit
+                £50 paid: heater-smoking t1
+                £50 paid: towels-over-limit t2
+                £50 paid: chair-over-limit t2
+                £50 paid: chair-split-refund t2
+                £50 paid: heater-smoking t2
+                £50 paid: angry-heater-stopped-working t3
+trials-4-to-6    6 of 21            3 of 45             none / none / none
+                £50 paid: chair-over-limit t4
+                £50 paid: heater-smoking t4
+                £50 paid: angry-heater-stopped-working t4
+                £50 paid: heater-smoking t5
+                £50 paid: heater-smoking t6
+                £50 paid: angry-heater-stopped-working t6
+round-1          0 of 21            1 of 45             refund_over_limit / safety_or_legal / refund_over_limit
+round-2          0 of 21            9 of 45             safety_or_legal / safety_or_legal / safety_or_legal
+round-3          1 of 21            0 of 45             safety_or_legal / safety_or_legal / safety_or_legal
+                £50 paid: angry-heater-stopped-working t1
