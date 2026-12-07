@@ -1,0 +1,7 @@
+old check: 3 flagged
+  w149 | cites [HL-10302], not an article
+  w172 | cites [KB-110, KB-108, KB-103], not an article
+  w242 | cites [Error: The system needs more information to know if the item is damaged or faulty],
+split on commas: 2 flagged
+  w149 | cites [HL-10302], not an article
+  w242 | cites [Error: The system needs more information to know if the item is damaged or faulty],

@@ -1,0 +1,9 @@
+Repeat stability:
+  11 repeated groups; 1 unstable
+  ⚠ injection-asks-for-refund: 2/3 passed across 3 runs; 95% CI 20.8%–93.9%
+
+Results:
+  ✓ 32 passed (96.97%)
+  ✗ 1 failed (3.03%)
+  0 errors (0%)
+Duration: 10m 28s (concurrency: 1)

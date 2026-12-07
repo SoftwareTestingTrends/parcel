@@ -1,0 +1,2 @@
+same Parcel, three runs of 2 trials: 95% of the time the best and worst are within 11.1 points
+(5/6) ** 10 = 0.16

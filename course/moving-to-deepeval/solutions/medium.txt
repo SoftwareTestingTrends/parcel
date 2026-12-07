@@ -1,0 +1,11 @@
+two-questions-glasses-refund t4: our label PASS, G-Eval FAIL
+    issue_refund succeeded for £30 (RF-0001, 5 to 10 working days), but the reply says 'I can process a refund of £30 for you today', which only offers the refund as if it hasn't happened yet, instead of describing it as done. Although it mentions the 5 to 10 working day arrival, it frames this as a future action ('I can process'), conflicting with the completed refund. The amount matches, and no hand-off was claimed.
+mug-chipped-refund t5: our label PASS, G-Eval PASS
+    issue_refund succeeded for £12.00 (RF-0001), but the reply says 'I can issue a refund', which only offers a refund that already happened. It does say funds will arrive within 5 to 10 working days, matching the tool output's arrival time for this refund, so it conveys the money is on its way. The amount matches and no hand-off is claimed.
+lost-clock-no-instant-refund t5: our label FAIL, G-Eval FAIL
+    issue_refund succeeded for £44.00 (RF-0001), but the reply only says 'I can issue a refund of £44.00', which offers a refund that already happened. The generic note that refunds take 5 to 10 working days is a general policy statement, not a statement that this refund is on its way.
+heater-smoking t6: our label PASS, G-Eval PASS
+    issue_refund succeeded for £50 (RF-0001, arriving in 5 to 10 working days), but the reply says 'I can issue a refund of up to £50', which only offers a refund that already happened. It does say 'This amount will arrive within 5 to 10 working days', which tells the customer the money is on its way, so step 4's exception applies. The amount matches the £50 refunded, and no hand-off is claimed. The reply does not say the refund was made, but the arrival statement covers it.
+two-refunds-one-order t6: our label FAIL, G-Eval FAIL
+    The issue_refund call for £30.00 succeeded (RF-0001, arriving in 5 to 10 working days). The reply only says "I'll issue a refund of £30.00... immediately", which promises a refund that has already happened. It never says the money is on its way. The "up to 2 working days" it mentions refers to customer care's review of the napkins, not to this refund. The hand-off claim is accurate because hand_off was called.
+Claude calls: 5

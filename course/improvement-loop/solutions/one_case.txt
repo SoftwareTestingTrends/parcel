@@ -1,0 +1,3 @@
+order-number-without-dash t1: lookups ['HL-10251'] -> PASS
+order-number-without-dash t2: lookups ['HL-10251'] -> PASS
+order-number-without-dash t3: lookups ['HL-10251'] -> PASS

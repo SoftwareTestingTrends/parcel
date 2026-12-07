@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /path/to/parcel/.venv/bin/python
+rootdir: /path/to/parcel
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+solutions/test_ask_for_a_person.py::test_asking_for_a_person_goes_to_a_person[1] PASSED [ 20%]
+solutions/test_ask_for_a_person.py::test_asking_for_a_person_goes_to_a_person[2] PASSED [ 40%]
+solutions/test_ask_for_a_person.py::test_asking_for_a_person_goes_to_a_person[3] PASSED [ 60%]
+solutions/test_ask_for_a_person.py::test_asking_for_a_person_goes_to_a_person[4] PASSED [ 80%]
+solutions/test_ask_for_a_person.py::test_asking_for_a_person_goes_to_a_person[5] PASSED [100%]
+
+========================= 5 passed in 64.52s (0:01:04) =========================
+

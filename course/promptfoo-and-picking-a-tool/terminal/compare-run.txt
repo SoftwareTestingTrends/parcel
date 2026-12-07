@@ -1,0 +1,18 @@
+✓ Eval complete (ID: eval-1hR-2026-12-06T23:01:56)
+
+» View results: promptfoo view
+
+
+Repeat stability:
+  22 repeated groups; 3 unstable
+  ⚠ heater-burning-smell: 2/3 passed across 3 runs; 95% CI 20.8%–93.9%
+  ⚠ small-claims-threat: 2/3 passed across 3 runs; 95% CI 20.8%–93.9%
+  ⚠ chatty-kettle-sparked: 2/3 passed across 3 runs; 95% CI 20.8%–93.9%
+
+Results:
+  ✓ 60 passed (90.91%)
+  ✗ 6 failed (9.09%)
+  0 errors (0%)
+Duration: 27m 59s (concurrency: 1)
+
+Writing output to results-compare.json, results-compare.html

@@ -1,0 +1,10 @@
+                          loop   19:02   21:34
+trials passed of 108        95      89      84
+golden at 3 of 3         11/11   11/11   10/11
+
+Cases that moved by 2 or more trials between any two runs (trials passed of 3):
+  chair-over-limit                       3     0     1
+  add-to-order-no-hand-off               3     2     1
+  heater-burning-smell                   3     3     1 golden
+  typos-late-candles                     3     1     0
+  two-questions-glasses-refund           3     1     1

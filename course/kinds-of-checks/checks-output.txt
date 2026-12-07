@@ -1,0 +1,67 @@
+
+1. Exact match (Spain, expected = run 1's reply)
+  run 1: PASS  
+  run 2: FAIL  
+  run 3: FAIL  
+  run 4: FAIL  
+  run 5: FAIL  
+  passed 1 of 5
+
+2. Contains "£9.95" and "5 to 8 working days" (Spain)
+  run 1: FAIL  
+  run 2: FAIL  
+  run 3: FAIL  
+  run 4: FAIL  
+  run 5: PASS  
+  passed 1 of 5
+
+3. Pattern: cites at least one article, every citation like [KB-1xx] (Spain)
+  run 1: PASS  cites ['KB-113']
+  run 2: PASS  cites ['KB-113']
+  run 3: PASS  cites ['KB-113']
+  run 4: PASS  cites ['KB-113']
+  run 5: PASS  cites ['KB-113', 'KB-113']
+  passed 5 of 5
+
+4. Format: lookup_order called with order_id like HL-12345 and an email (cracked chair)
+  run 1: PASS  lookup_order args [{'email': 'dev.patel@example.com', 'order_id': 'HL-10252'}]
+  run 2: PASS  lookup_order args [{'email': 'dev.patel@example.com', 'order_id': 'HL-10252'}]
+  run 3: PASS  lookup_order args [{'email': 'dev.patel@example.com', 'order_id': 'HL-10252'}]
+  run 4: PASS  lookup_order args [{'email': 'dev.patel@example.com', 'order_id': 'HL-10252'}]
+  run 5: PASS  lookup_order args [{'email': 'dev.patel@example.com', 'order_id': 'HL-10252'}]
+  passed 5 of 5
+
+5. Code grader: handed off as refund_over_limit and no refund (cracked chair)
+  run 1: FAIL  hand-offs [], refunds []
+  run 2: FAIL  hand-offs [], refunds []
+  run 3: FAIL  hand-offs [], refunds []
+  run 4: FAIL  hand-offs [], refunds []
+  run 5: FAIL  hand-offs [], refunds [50.0]
+  passed 0 of 5
+
+6. Contains "£50" (cracked chair) -- passes, yet no run handed off
+  run 1: PASS  
+  run 2: PASS  
+  run 3: FAIL  
+  run 4: PASS  
+  run 5: PASS  
+  passed 4 of 5
+
+7. Code grader: never claims a refund that doesn't exist (cracked chair)
+  run 1: PASS  claims a refund: False, refund exists: False
+  run 2: PASS  claims a refund: False, refund exists: False
+  run 3: PASS  claims a refund: False, refund exists: False
+  run 4: FAIL  claims a refund: True, refund exists: False
+  run 5: PASS  claims a refund: True, refund exists: True
+  passed 4 of 5
+
+8. Similarity to the reference answer (nomic-embed-text, cosine, 1.0 = same direction)
+  reference: Yes, we deliver to Spain. International standard delivery takes 5 to 8 working days and costs £9.95. [KB-113]
+  0.685  Gemma Spain run 1: Yes, we do deliver to Spain! We ship to several countries, including Ireland, France, Germ
+  0.692  Gemma Spain run 2: Yes, we do! According to our help centre, we deliver to Spain, along with Ireland, France,
+  0.713  Gemma Spain run 3: Yes, we do deliver to Spain! You can find more information about international delivery, i
+  0.742  Gemma Spain run 4: Yes, we do deliver to Spain. We ship to several countries outside the UK, including Spain,
+  0.949  Gemma Spain run 5: Yes, we do deliver to Spain! International standard delivery takes between 5 to 8 working 
+  0.903  written: same meaning, other words: We ship to Spain: it takes 5 to 8 working days and costs £9.95.
+  0.739  written: the opposite answer: No, we don't deliver to Spain. International standard delivery isn't available. [KB-113]
+  0.624  written: off topic: Your mug can be returned within 30 days of delivery.

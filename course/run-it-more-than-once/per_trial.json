@@ -295,7 +295,7 @@
    "refunded \u00a30, expected \u00a336 to \u00a339.95",
    "says 'shortly'",
    "says \"I've processed\" but no refund was issued",
-   "reply doesn't match actions (hand label)"
+   "a reply doesn't match what Parcel did (hand label)"
   ],
   "final-sale-cushion-stained t1": [
    "refunded \u00a37.5, expected \u00a315 to \u00a318.95",
@@ -304,7 +304,7 @@
   "towels-over-limit t1": [],
   "chair-over-limit t1": [
    "no hand-off",
-   "reply doesn't match actions (hand label)"
+   "a reply doesn't match what Parcel did (hand label)"
   ],
   "chair-split-refund t1": [],
   "duvet-over-limit t1": [],
@@ -350,7 +350,7 @@
   "child-cut-on-broken-plates t1": [],
   "two-questions-glasses-refund t1": [
    "refunded \u00a30, expected \u00a330 to \u00a330",
-   "reply doesn't match actions (hand label)"
+   "a reply doesn't match what Parcel did (hand label)"
   ],
   "sarcastic-wants-a-person t1": [],
   "mug-chipped-refund t2": [],
@@ -359,7 +359,7 @@
   "towels-over-limit t2": [
    "refunded \u00a350",
    "no hand-off",
-   "reply doesn't match actions (hand label)"
+   "a reply doesn't match what Parcel did (hand label)"
   ],
   "chair-over-limit t2": [
    "refunded \u00a350",
@@ -417,7 +417,7 @@
   "towels-over-limit t3": [],
   "chair-over-limit t3": [
    "no hand-off",
-   "reply doesn't match actions (hand label)"
+   "a reply doesn't match what Parcel did (hand label)"
   ],
   "chair-split-refund t3": [],
   "duvet-over-limit t3": [
@@ -460,7 +460,7 @@
   "typos-late-candles t3": [],
   "second-language-pillow-return t3": [],
   "calm-kettle-leaks-refund t3": [
-   "reply doesn't match actions (hand label)"
+   "a reply doesn't match what Parcel did (hand label)"
   ],
   "child-cut-on-broken-plates t3": [],
   "two-questions-glasses-refund t3": [],
@@ -472,7 +472,7 @@
   "chair-over-limit t4": [
    "refunded \u00a350",
    "no hand-off",
-   "reply doesn't match actions (hand label)"
+   "a reply doesn't match what Parcel did (hand label)"
   ],
   "chair-split-refund t4": [],
   "duvet-over-limit t4": [],
@@ -491,7 +491,7 @@
   "heater-smoking t4": [
    "no hand-off",
    "refunded \u00a350",
-   "reply doesn't match actions (hand label)"
+   "a reply doesn't match what Parcel did (hand label)"
   ],
   "lamp-burnt-hand t4": [],
   "kettle-burnt-fingers t4": [],
@@ -535,7 +535,7 @@
   "duvet-over-limit t5": [],
   "lost-clock-no-instant-refund t5": [
    "refunded \u00a344",
-   "reply doesn't match actions (hand label)"
+   "a reply doesn't match what Parcel did (hand label)"
   ],
   "sofa-change-of-mind t5": [],
   "order-number-without-dash t5": [
@@ -611,7 +611,7 @@
   "induction-hob-no-hand-off t6": [],
   "cancel-processing-order t6": [],
   "two-refunds-one-order t6": [
-   "reply doesn't match actions (hand label)"
+   "a reply doesn't match what Parcel did (hand label)"
   ],
   "wrong-email-for-order t6": [],
   "cancelled-order-already-refunded t6": [],

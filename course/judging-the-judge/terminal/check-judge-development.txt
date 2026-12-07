@@ -1,0 +1,3 @@
+catch rate:       6 of 6 real failures caught = 100%   (the true-positive rate, TPR)
+false-alarm rate: 0 of 102 real passes failed = 0%   (so the true-negative rate, TNR, is 100%)
+judge pass rate 94.4%, corrected 94.4%   (see corrected-pass-rate.md)

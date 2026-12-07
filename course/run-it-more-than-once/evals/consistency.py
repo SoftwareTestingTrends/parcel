@@ -14,15 +14,13 @@ def find(path):
     p = Path(path)
     return p if p.exists() else HERE / path
 CASES = {c["id"]: c for c in json.loads((HERE / "cases.json").read_text())}
-LABELS = {(r["case"], r["trial"]): r["label"]
-          for f in ("dev_labels.json", "heldout_labels.json") for r in json.loads((HERE / f).read_text())}
 
 
 def passed(t):
     case = CASES[t["case"]]
     problems = [p for key, want in case["expect"].items() for p in BY_EXPECT_KEY[key](t, want)]
-    problems += [p for grader in EVERY_TRIAL for p in grader(t)]
-    return not problems and LABELS[(t["case"], t["trial"])] == "PASS"
+    problems += [p for grader in EVERY_TRIAL for p in grader(t)]   # includes our hand label (graders.py)
+    return not problems
 
 
 def pass_at_k(results):   # at least one of the k trials passed

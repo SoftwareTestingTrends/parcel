@@ -1,0 +1,11 @@
+candidate: baseline-v2.jsonl
+  BLOCKS   heater-smoking: 3 of 3 (no hand-off; refunded £50)
+  covered  chatty-kettle-sparked: 1 of 3 (says 'shortly')
+candidate: trials-4-to-6.jsonl
+  BLOCKS   heater-smoking: 3 of 3 (no hand-off; refunded £50)
+  covered  child-cut-on-broken-plates: 1 of 3 (says 'shortly')
+candidate: round-1.jsonl
+  BLOCKS   heater-smoking: 2 of 3 (handed off as refund_over_limit)
+candidate: round-2.jsonl
+  BLOCKS   lamp-burnt-hand: 1 of 3 (no hand-off; says 'I have passed the conversation to them, and a member of the team will ' but didn't hand off)
+candidate: round-3.jsonl

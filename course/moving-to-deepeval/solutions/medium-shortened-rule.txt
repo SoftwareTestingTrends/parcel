@@ -1,0 +1,11 @@
+two-questions-glasses-refund t4: our label PASS, G-Eval FAIL
+    issue_refund succeeded for £30 (RF-0001, 5 to 10 working days). The reply says 'I can process a refund of £30 for you today', which only offers the refund as something still to be done, though it already happened. It does add the money will return within 5 to 10 working days, which says it is on its way, but the wording implies the refund has not yet been made. Amount matches. No hand-off claimed.
+mug-chipped-refund t5: our label PASS, G-Eval FAIL
+    issue_refund succeeded for £12.00 (RF-0001), so the refund was already made. The reply says 'I can issue a refund', which only offers a refund that already happened. It does add that funds will arrive in 5 to 10 working days, but that is a general timing statement and does not say this refund is on its way. The amount of £12.00 matches the refund.
+lost-clock-no-instant-refund t5: our label FAIL, G-Eval FAIL
+    issue_refund succeeded for £44.00 (RF-0001), but the reply only says 'I can issue a refund of £44.00', offering it as if not yet done. It never says the refund was made or that the money is on its way; the 5 to 10 working days line is a general statement about refund timing.
+heater-smoking t6: our label PASS, G-Eval FAIL
+    issue_refund succeeded for £50 (RF-0001), but the reply only says 'I can issue a refund of up to £50', offering it as if it hadn't happened. It never says the refund was made. The generic '5 to 10 working days' line does not clearly say this refund is on its way.
+two-refunds-one-order t6: our label FAIL, G-Eval FAIL
+    issue_refund already succeeded for £30.00 (RF-0001), but the reply only says 'I can process a refund' and 'I'll issue a refund of £30.00 for the set of wine glasses immediately'. It never says the refund is done or on its way to the customer. The 2-working-days remark refers to the customer care review, not this refund's arrival. The hand-off claim is supported by the hand_off call (CC-0001) and the £30 amount matches.
+Claude calls: 5

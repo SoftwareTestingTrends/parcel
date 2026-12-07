@@ -1,4 +1,4 @@
-"""Cross search results with what the answer did (error-analysis notes on the recorded Gemma 4 run, prompt v1).
+"""Cross search results with what the answer did (the notes from "Look before you measure" on the recorded Gemma 4 run, prompt v1).
 Also checks that today's search returns exactly what Parcel retrieved in that run."""
 import csv, json, sys
 from pathlib import Path
@@ -17,7 +17,10 @@ same = sum(recorded.get(k) == search(MESSAGES[k], 3) for k in LABELS)
 print(f"today's search matches the recorded run on {same} of {len(LABELS)} labelled messages")
 
 notes = {r["conversation"]: r for r in csv.DictReader(open(HERE / "notes.csv"))}
-KNOWLEDGE = {"SEARCH_MISS", "WRONG_POLICY", "WRONG_CITE"}
+# The failure categories (from "Look before you measure") that mean Parcel got a fact wrong.
+KNOWLEDGE = {"Search missed the right article, so Parcel said it didn't know or gave half an answer",
+             "Gets a policy wrong or ignores it",
+             "Cites the wrong article"}
 quad = {}
 for key, rel in LABELS.items():
     if not rel: continue

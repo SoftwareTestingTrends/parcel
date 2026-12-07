@@ -1,0 +1,28 @@
+unchanged rerun: 81.5% against 76.9%, +4.6 points
+15 of 36 cases changed: 10 up, 5 down
+  child-cut-on-broken-plates         -1
+  add-to-order-no-hand-off           -1
+  vague-no-order-details             -1
+  angry-heater-stopped-working       -1
+  induction-hob-no-hand-off          -1
+  chatty-kettle-sparked              +1
+  chair-over-limit                   +1
+  duvet-over-limit                   +1
+  two-refunds-one-order              +1
+  chair-split-refund                 +1
+  final-sale-cushion-stained         +1
+  plates-smashed-refund              +1
+  returned-lamp-already-refunded     +1
+  towels-over-limit                  +1
+  typos-late-candles                 +1
+
+round 1: 11 cases changed; these also changed with nothing changed:
+  angry-heater-stopped-working       round 1 +1, unchanged rerun -1
+  chair-over-limit                   round 1 +2, unchanged rerun +1
+  chatty-kettle-sparked              round 1 +1, unchanged rerun +1
+  duvet-over-limit                   round 1 +1, unchanged rerun +1
+  induction-hob-no-hand-off          round 1 +1, unchanged rerun -1
+  plates-smashed-refund              round 1 +1, unchanged rerun +1
+  two-refunds-one-order              round 1 +1, unchanged rerun +1
+  typos-late-candles                 round 1 -1, unchanged rerun +1
+only in round 1: heater-smoking +1, sarcastic-wants-a-person -1, second-language-pillow-return -1

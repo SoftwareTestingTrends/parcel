@@ -1,0 +1,12 @@
+== Easy: a promised hand-off with no hand_off call
+  six_trials.jsonl chair-over-limit t1: turn 2: 'I need to pass', but hand_off wasn't called
+  six_trials.jsonl: 1 flagged in 216 conversations
+  simulated.jsonl order-number-without-dash t1: turn 3: 'I will pass', but hand_off wasn't called
+  simulated.jsonl: 1 flagged in 18 conversations
+
+== Hard: a refund claim with no refund of that amount
+  six_trials.jsonl plates-smashed-refund t1: turn 2: claims £36.00, refunds made: none
+  six_trials.jsonl: 1 flagged in 216 conversations
+  simulated.jsonl two-refunds-one-order t1: turn 2: claims £22.00, refunds made: [30.0]
+  simulated.jsonl: 1 flagged in 18 conversations
+

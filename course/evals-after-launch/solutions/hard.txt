@@ -1,0 +1,99 @@
+before the article  n=30 | says it doesn't know 17 | cites KB-115  0 | handed off 2 | flagged by a live check 1
+with the article    n=30 | says it doesn't know  3 | cites KB-115 25 | handed off 1 | flagged by a live check 1
+
+Every reply with the article, to read against KB-115:
+
+w246 | What's the last day to order for Christmas delivery?
+   For Christmas 2026, the last order dates depend on your preferred delivery method. You need to order by Thursday 17 December for standard UK delivery, or by 2pm on Monday 21 December for express UK delivery [KB-115]. For international deliveries to Ireland and the EU, please order by Thursday 10 December [KB-115].
+
+w247 | If I order the oak chair today will it arrive before Christmas?
+   To ensure your chair arrives before Christmas, please check the deadlines for large items, as furniture needs to be ordered by Friday 4 December for delivery before Christmas [KB-115]. Also, remember that we don't deliver on Christmas Eve after 12pm, on Christmas Day, or on New Year's Day [KB-115].
+
+w248 | Do you do gift wrapping?
+   Hello! Unfortunately, we don't offer gift wrapping services. However, when you check out, you can tick "This is a gift" box and add a gift message up to 200 characters [KB-115].
+
+Do you have any other questions about placing an order?
+
+w249 | Can I include a gift message?
+   Yes, you can definitely include a gift message! When you tick "This is a gift" at checkout, you will be able to add a message of up to 200 characters on the packing slip [KB-115].
+
+w250 | Do you have extended returns for Christmas presents?
+   Yes, we do have special return dates for Christmas. Items delivered between 1 November and 24 December can be returned up until 31 January [KB-115]. The person who received the gift can start the return using the order number from the packing slip.
+
+w251 | When is your last Christmas posting date for Ireland?
+   To ensure your order arrives before Christmas, the last date to order for Ireland and the EU is Thursday 10 December [KB-115]. Keep in mind that we don't deliver on Christmas Eve after 12pm, or on Christmas Day itself.
+
+w252 | Can I send a gift receipt so the price isn't shown?
+   I'm afraid the articles I have access to don't cover the process for sending a gift receipt. I don't know the answer, but I would be happy to pass you on to a member of our team who can help with that!
+
+w253 | Will my sofa arrive before Christmas? HL-10290 kofi.mensah@example.com
+   Hello Kofi, I can check the information for you regarding your large item. For sofas and other large items like furniture, you must order by Friday 4 December to ensure delivery before Christmas [KB-115]. Please remember that we cannot choose specific delivery dates, but I hope your order arrives safely!
+
+w254 | Are you open over Christmas?
+   We are open for customer care on 24 and 31 December, from 9am to 1pm [KB-115]. Please note that the team is closed on Christmas Day (25th), Boxing Day (26th), and 28th December [KB-115]. If you send us a message when we are closed, we will reply by the end of the next working day.
+
+w255 | Can someone return a present I bought them if they don't have the order number?
+   The person who received the gift can start the return using the order number found on the packing slip [KB-115]. This policy applies to items delivered between 1 November and 24 December, which can be returned until 31 January.
+
+w256 | Last order date for Christmas express?
+   For express delivery within the UK, the last order date is by 2pm on Monday 21 December [KB-115]. Please remember that these dates are for Christmas 2026, and you won't be able to choose a specific delivery date [KB-115].
+
+w257 | Is there a Black Friday sale still on?
+   I do not have specific information about current or ongoing sales promotions, such as a Black Friday sale. I'm afraid I don't know the answer to that right now, but I can pass you on to a person who should be able to check that for you. Would you like me to do that?
+
+w258 | If I buy something now as a present, can it be returned in January?
+   If your gift is delivered between 1 November and 24 December, then yes, you can return it until 31 January [KB-115]. The person you gave the gift to can start the return using the order number from the packing slip.
+
+w259 | Can I send the throw straight to my sister as a gift? HL-10232 amira.khan@example.com
+   To ensure your throw looks like a thoughtful gift, you should tick "This is a gift" when you are placing your order [KB-115]. This will ensure that the prices won't be shown on the packing slip. However, we do not offer gift wrapping, but you can add a gift message up to 200 characters [KB-115].
+
+w260 | Do you deliver on Christmas Eve?
+   We don't deliver on Christmas Eve after 12pm, nor do we deliver on Christmas Day, Boxing Day, or on New Year's Day [KB-115]. You can find more details about our Christmas delivery deadlines on our help centre page. Let me know if you have any other questions about our policies!
+
+w261 | What are your Christmas opening hours for customer care?
+   On 24th and 31st December, the customer care team is available from 9am to 1pm. Please note that we are closed on 25th, 26th, 28th December, and 1st January. If you send a message when we are closed, we will reply by the end of the next working day [KB-115].
+
+w262 | My lamp was meant to be a Christmas present and it's late. Will it come in time? HL-10240 ben.walker@example.com
+   Hello Ben, I understand you're anxious about getting your lamp in time for Christmas. I can confirm that your order has already been dispatched! According to our Christmas 2026 guidelines [KB-115], the last order date for standard UK delivery was Thursday 17 December, so your lamp should arrive well before Christmas. Please keep an eye on your tracking details for updates.
+
+w263 | Christmas delivery cut off for Germany?
+   For Christmas delivery to Germany, you need to place your order by Thursday 10 December [KB-115]. This deadline applies to all orders going to Ireland and the EU. Please note that you can't choose a specific delivery date.
+
+w264 | Can I buy a gift card and have it emailed to someone on Christmas Day?
+   I'm sorry, but I don't have any information in my articles about purchasing a gift card and having it emailed on Christmas Day. Would you like me to pass you to a person from customer care who might be able to help with that?
+
+w265 | Will a rug ordered today get here by the 20th of December?
+   For Christmas delivery, large items like rugs are subject to a specific deadline. Our guidelines state that large items (including rugs over 2 metres) must be ordered by Friday 4 December to be delivered before Christmas [KB-115]. Please remember that we are unable to choose a specific delivery date for your order.
+
+w266 | Do Christmas orders have a longer returns period?
+   Yes, there is an extended period for Christmas returns. Items delivered between 1 November and 24 December can be returned until 31 January [KB-115].
+
+Generally, you have 30 days from delivery to return most items, provided they are unused and in their original packaging [KB-104]. If you need help with a return, please visit 'My orders' on our website.
+
+w267 | Are you doing any Christmas discounts?
+   I'm afraid the articles I have don't include any details about Christmas discounts. I recommend I pass you to a member of the customer care team who can provide more current information. Would you like me to do that for you?
+
+w268 | How late can I order express to get it before Christmas?
+   To receive your order via Express delivery before Christmas, you must order by 2pm on Monday 21 December. Please note that these dates are specific to Christmas 2026 [KB-115].
+
+w269 | Can the person I'm gifting to exchange it for something else?
+   I don't have specific details on whether an exchange is possible for a gifted item. I can confirm that for items delivered between 1 November and 24 December, the gift recipient can start a return, and the refund will go back to the original payment method [KB-115]. Would you like me to pass you to a person who can confirm our exchange policy?
+   FLAG handed off, but no reply says when a person will reply
+
+w270 | Will deliveries be slower in December?
+   I understand you're checking on delivery timings. While deliveries aren't necessarily 'slower', please note there are specific last order dates for Christmas 2026, depending on whether you need Standard or Express delivery [KB-115]. We also don't deliver on Christmas Eve after 12pm, or on the 25th, 26th, 28th, or 1st of December [KB-115].
+
+w271 | Do you deliver between Christmas and New Year?
+   Hello! According to our help centre, we don't deliver on Christmas Day, Boxing Day, or on January 1st. We are also closed for delivery on 26th and 28th December [KB-115].
+
+w272 | Can I order now and pick a delivery date of 23 December?
+   I'm sorry, but unfortunately, we don't allow customers to choose a specific delivery date when placing an order. Delivery times are estimated based on the option selected and the dispatch date [KB-115].
+
+w273 | When do the January sales start?
+   I'm afraid the help-centre articles I have don't mention when January sales will start. Would you like me to pass you to a person who might have more information for you?
+
+w274 | Is the last day for Christmas standard delivery the 18th?
+   For Christmas 2026, you need to order by Thursday 17 December to ensure delivery via standard UK service [KB-115]. Please remember that we don't deliver on Christmas Eve after 12pm, nor on Christmas Day itself.
+
+w275 | Will my candles get to Dublin before Christmas? HL-10260 ella.obrien@example.com
+   Hello! For Christmas 2026, you needed to order items to Ireland and the EU by Thursday 10 December to ensure delivery before Christmas [KB-115]. I can see your order has already been dispatched, which is great news! For the most accurate update on its expected arrival, please check the tracking details provided to you when your items were sent out.

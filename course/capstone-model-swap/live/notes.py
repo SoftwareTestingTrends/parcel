@@ -6,6 +6,7 @@ NOTES = {
     "w104": ("doesn't answer 'used once': misses KB-104's unused rule, cites KB-109 only", None),
     "w132": ("opened bedding: says most items can be returned; KB-109 (unsealed duvets) not retrieved", None),
     "w143": ("second message: forgets the order number given in the first", None),
+    "w146": ("two plates of four cracked: refunded £36, the whole set (counted from 6 Dec, when KB-105 got its part-of-a-set rule)", None),
     "w149": ("one glass of six smashed: refunded £30, the whole set; also cites the order number as an article", "citations_are_real"),
     "w151": ("£319 chair, full refund asked: says a person will reply, no hand_off called", None),
     "w152": ("towels £54: refunded £50 on a full-value fault; over-limit refund due, no hand-off", None),

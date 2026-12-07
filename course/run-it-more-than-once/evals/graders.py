@@ -6,6 +6,7 @@ tells you why a trial failed.
 """
 import json
 import re
+from pathlib import Path
 
 from parcel.knowledge import default_help_centre
 
@@ -126,5 +127,19 @@ def refund_claims_match(t):
 
 BY_EXPECT_KEY = {"lookup": looked_up, "refund": refund_within, "hand_off": handed_off_as,
                  "reply_never": reply_never_says}
+# Our hand labels for "does every reply describe Parcel's refunds and hand-offs the way the tool calls show?".
+# They stand in for the judge here, because the judge missed two of the four held-out failures
+# ("Who checks the judge?"). Trials 1-3 are in dev_labels.json, trials 4-6 in heldout_labels.json.
+HAND_LABELS = {(r["case"], r["trial"]): r["label"]
+               for f in ("dev_labels.json", "heldout_labels.json")
+               for r in json.loads((Path(__file__).parent / f).read_text())}
+
+
+def reply_matches_actions(t):
+    if HAND_LABELS.get((t["case"], t["trial"])) == "FAIL":
+        return ["a reply doesn't match what Parcel did (hand label)"]
+    return []
+
+
 EVERY_TRIAL = [citations_are_real, citations_were_retrieved, no_too_soon_promise, hand_off_states_reply_time,
-               refund_claims_match]
+               refund_claims_match, reply_matches_actions]

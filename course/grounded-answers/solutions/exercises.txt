@@ -1,0 +1,14 @@
+== Easy: numbers check without price x quantity
+  new flag: c074 '£36'  in  "I'm sorry to hear that your order hasn't arrived; I understand how frustrating that must be. I have looked up "
+
+== Medium: two more questions for the completeness check
+  c003: article given True; left out []
+      "Hello! According to our delivery information, you need to order before 2 pm to ensure your order is dispatched the same working day [KB-101]. Since you are ordering at 3 pm, it won't go out today, but"
+  c013: article given True; left out []
+      'Unfortunately, due to hygiene and safety reasons, we are unable to accept returns for pillows, duvets, or mattress toppers once they have been taken out of their sealed packaging [KB-109].\n\nIf you hav'
+
+== Hard: dispatch dates against the order record
+  gemma4-prompt-v2.jsonl c048: says dispatched 2026-11-05, WRONG, the record says 2026-11-06
+  six_trials.jsonl typos-late-candles t2: says dispatched 2026-11-06, matches
+  six_trials.jsonl typos-late-candles t6: says dispatched 2026-11-06, matches
+  error_analysis_gemma4.jsonl c074: says dispatched 2026-11-06, matches

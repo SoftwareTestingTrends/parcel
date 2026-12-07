@@ -1,5 +1,7 @@
-"""The code graders from "Checks a script can make", run through DeepEval. No model calls.
-  uv run --with deepeval pytest evals/test_parcel_deepeval.py      (or: deepeval test run …)"""
+"""The code graders from "When code does the grading", run through DeepEval on all 216 saved trials.
+No model calls. From course/moving-to-deepeval/:
+  DEEPEVAL_TELEMETRY_OPT_OUT=YES uv run --with deepeval==4.3.6 pytest evals/test_parcel_deepeval.py
+  DEEPEVAL_TELEMETRY_OPT_OUT=YES uv run --with deepeval==4.3.6 deepeval test run evals/test_parcel_deepeval.py"""
 import json
 from pathlib import Path
 

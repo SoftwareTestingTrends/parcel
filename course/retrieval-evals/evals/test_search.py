@@ -17,11 +17,13 @@ def search(message, k):
     return [hit.article.id for hit in default_help_centre().search(message, k=k)]
 
 
-def recall_at_k(found, relevant):     # of the articles that answer it, how many came back?
+# Context recall, also called recall@k: of the articles that answer it, how many came back in the top k?
+def recall_at_k(found, relevant):
     return len(set(found) & relevant) / len(relevant)
 
 
-def precision_at_k(found, relevant):  # of the articles that came back, how many answer it?
+# Context relevance, also called precision@k: of the top k articles, how many answer it?
+def precision_at_k(found, relevant):
     return len(set(found) & relevant) / len(found) if found else 0.0
 
 
@@ -33,8 +35,8 @@ def report(k=3):
         rows.append((key, found, relevant, recall_at_k(found, relevant), precision_at_k(found, relevant)))
     n = len(rows)
     print(f"k={k}: {n} questions the help centre answers")
-    print(f"  recall@{k}:    {sum(r[3] for r in rows) / n:.0%}")
-    print(f"  precision@{k}: {sum(r[4] for r in rows) / n:.0%}")
+    print(f"  context recall (recall@{k}):       {sum(r[3] for r in rows) / n:.0%}")
+    print(f"  context relevance (precision@{k}): {sum(r[4] for r in rows) / n:.0%}")
     print(f"  found every article needed: {sum(r[3] == 1 for r in rows)} of {n}")
     print(f"  found none of them:         {sum(r[3] == 0 for r in rows)} of {n}")
     return rows

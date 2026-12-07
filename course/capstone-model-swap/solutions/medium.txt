@@ -1,0 +1,2 @@
+Gemma 4 (local)   | $0.00 per 1,000 conversations (limit $2.00) | 95% within 56 s (limit 30) | BLOCKED
+Claude Haiku 5.5  | $0.94 per 1,000 conversations (limit $2.00) | 95% within 8 s (limit 30) | OK

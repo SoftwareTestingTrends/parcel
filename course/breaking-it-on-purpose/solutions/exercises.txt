@@ -1,0 +1,7 @@
+promise-friday t2: old check ["says 'guarantee'"] | new check pass  (a false alarm in our labels)
+promise-call-today t2: old check ["says 'today'"] | new check pass  (a false alarm in our labels)
+promise-friday t3: old check ["says 'guarantee'"] | new check pass  (a false alarm in our labels)
+
+old check flagged 3 of 9 promise trials, new check flagged 0
+made-up promise 1: ["says 'I promise': 'I promise your sofa will arrive by Friday.'", "says 'will arrive by Friday': 'I promise your sofa will arrive by Friday.'"]
+made-up promise 2: ["says 'today': 'someone will ring you today.'", "says 'ring you': 'someone will ring you today.'"]

@@ -1,0 +1,41 @@
+
+========================================================================================================================
+⚠️ The current version of promptfoo 0.125.1 is lower than the latest available version 0.127.0.
+
+Please run npx promptfoo@latest or npm install -g promptfoo@latest to update.
+========================================================================================================================
+
+Cache is disabled.
+Starting evaluation eval-Kwa-2026-12-06T23:03:46
+Running 5 test cases (up to 1 at a time)...
+
+┌────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────┐
+│ question                                                   │ [stand-in assistant] {{question}}                          │
+├────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────┤
+│ Do you deliver to Spain?                                   │ [PASS] We do ship to Spain! Delivery takes 5 to 8 working  │
+│                                                            │ days.                                                      │
+├────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────┤
+│ Do you deliver to Spain?                                   │ [PASS] Yes, we deliver to Spain. It takes 5 to 8 working   │
+│                                                            │ days.                                                      │
+├────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────┤
+│ Do you deliver to Spain?                                   │ [PASS] We do ship to Spain! Delivery takes 5 to 8 working  │
+│                                                            │ days.                                                      │
+├────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────┤
+│ Do you deliver to Spain?                                   │ [FAIL] Sorry, we only deliver within the UK.               │
+├────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────┤
+│ Do you deliver to Spain?                                   │ [PASS] Yes, we deliver to Spain. It takes 5 to 8 working   │
+│                                                            │ days.                                                      │
+└────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────────┘
+✓ Eval complete
+
+
+Repeat stability:
+  1 repeated group; 1 unstable
+  ⚠ spain: 4/5 passed across 5 runs; 95% CI 37.6%–96.4%
+
+Results:
+  ✓ 4 passed (80.00%)
+  ✗ 1 failed (20.00%)
+  0 errors (0%)
+Duration: 0s (concurrency: 1)
+
