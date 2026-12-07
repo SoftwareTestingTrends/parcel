@@ -1,6 +1,6 @@
 """Medium: a rule for capability cases. A capability case that passed at least 2 of 3 baseline trials
 mustn't drop to 0 of 3. Run from the repository's root, with the release gate in release/:
-    uv run python course/evals-as-a-gate/solutions/medium.py RUN.jsonl
+    uv run python course/release-gate/solutions/medium.py RUN.jsonl
 No model calls."""
 
 import sys

@@ -15,7 +15,7 @@ import gate  # noqa: E402
 
 RUNS = {
     "loop": HERE.parent / "improvement-loop/evals/runs/round-3.jsonl",
-    "19:02": HERE.parent / "evals-after-launch/runs/round-3-candidate.jsonl",
+    "19:02": HERE.parent / "evals-after-release/runs/round-3-candidate.jsonl",
     "21:34": HERE / "evals/runs/gemma_round3_t1-3.jsonl",
 }
 graded = {}
