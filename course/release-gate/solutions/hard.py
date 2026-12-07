@@ -1,7 +1,7 @@
 """Hard: an exception that covers a problem in any golden case, such as "says 'shortly'".
 A golden trial is covered only if every problem in it matches an exception's problem. Run from the
 repository's root, with the release gate in release/:
-    uv run python course/evals-as-a-gate/solutions/hard.py RUN.jsonl
+    uv run python course/release-gate/solutions/hard.py RUN.jsonl
 No model calls."""
 
 import sys

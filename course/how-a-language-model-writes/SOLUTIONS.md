@@ -1,6 +1,6 @@
 # Solutions: How a language model writes
 
-No files are needed for this lesson. The exercises use Parcel on Gemma 4 through Ollama.
+The exercises use Parcel on Gemma 4 through Ollama. This folder holds the runs and the analysis behind the lesson: `analysis.txt` (made by `analyze.py`) and the recorded runs in `runs/` (made by `record_runs.py`).
 
 **Easy.** At Gemma's default temperature you should get five different replies. In the five runs we recorded on 19 November 2026 (`../why-usual-tests-fall-short/runs/`), all five were different and one gave the £9.95 price. In a second set of five, recorded for the lesson's temperature table, none did. Your counts will differ, and that difference is the point.
 

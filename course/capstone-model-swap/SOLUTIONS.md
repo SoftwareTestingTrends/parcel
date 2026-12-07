@@ -1,6 +1,6 @@
 # Solutions: Capstone, should we switch models?
 
-Run on 6 December 2026, on Parcel's `main` branch. None of the exercises calls a model: they read the saved runs in `evals/runs/`, and round 3's earlier runs (`../improvement-loop/evals/runs/round-3.jsonl` and `../evals-after-launch/runs/round-3-candidate.jsonl`).
+Run on 6 December 2026, on Parcel's `main` branch. None of the exercises calls a model: they read the saved runs in `evals/runs/`, and round 3's earlier runs (`../improvement-loop/evals/runs/round-3.jsonl` and `../evals-after-release/runs/round-3-candidate.jsonl`).
 
 ---
 

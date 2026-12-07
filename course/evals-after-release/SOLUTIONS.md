@@ -1,6 +1,6 @@
 # Solutions: Evals don't stop at release
 
-Run on 6 December 2026. Run every command from this folder, `course/evals-after-launch/`. The easy and medium exercises read the saved live conversations in `runs/live.jsonl` and call no model. The hard one runs 30 conversations on Gemma 4.
+Run on 6 December 2026. Run every command from this folder, `course/evals-after-release/`. The easy and medium exercises read the saved live conversations in `runs/live.jsonl` and call no model. The hard one runs 30 conversations on Gemma 4.
 
 ---
 
