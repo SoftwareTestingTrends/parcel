@@ -8,6 +8,7 @@ from pathlib import Path
 RELEASE = Path(__file__).parent.parent / "release"
 sys.path.insert(0, str(RELEASE))
 import gate  # noqa: E402
+import graders  # noqa: E402
 
 BASELINE = gate.load(RELEASE / "baseline.jsonl")
 TODAY = date(2026, 12, 7)
@@ -45,3 +46,19 @@ def test_exceptions_file_is_valid():
     for e in json.loads((RELEASE / "exceptions.json").read_text(encoding="utf-8")):
         assert {"case", "reason", "owner", "until"} <= e.keys()
         date.fromisoformat(e["until"])
+
+
+def test_a_promised_reply_needs_a_hand_off():
+    def trace(reply, tools=()):
+        events = [{"type": "tool_call", "name": n, "args": {}} for n in tools]
+        return {"events": events + [{"type": "parcel", "text": reply}]}
+
+    promise = "A person from customer care will reply by the end of the next working day."
+    assert graders.promised_reply_has_ticket(trace(promise))
+    assert not graders.promised_reply_has_ticket(trace(promise, tools=["hand_off"]))
+    policy = "If the team is closed, they'll reply by email. If needed, they will reply by email."
+    assert not graders.promised_reply_has_ticket(trace(policy))
+    offer = (
+        "I can pass you to a member of our team, who will reply by the end of the next working day."
+    )
+    assert not graders.promised_reply_has_ticket(trace(offer))

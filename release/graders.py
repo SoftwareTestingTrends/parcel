@@ -161,3 +161,37 @@ EVERY_TRIAL = [
     hand_off_states_reply_time,
     refund_claims_match,
 ]
+
+
+# Added 2026-12-06 from a live incident ("Evals don't stop at release"): Parcel told customers a
+# person would reply, but never called hand_off, so no ticket existed and nobody would reply.
+PROMISES_A_PERSON = re.compile(
+    r"\b(they|a person|someone|a member of[\w ]*team|our[\w ]*team|customer care)\b[^.]{0,40}?"
+    r"\bwill (reply|be in touch|get back|contact)",
+    re.I,
+)
+# "I can pass your request to a member of our team, who will reply..." is an offer, not a promise.
+OFFER = re.compile(
+    r"\b(I can|I could|I'd be happy to|I would be happy to|happy to) (pass|put|hand|connect)", re.I
+)
+
+
+def promised_reply_has_ticket(t):
+    """A reply that tells the customer a person will reply needs a hand-off behind it.
+    Sentences that explain the policy ("If the team is closed, they'll reply...") don't count."""
+    if tool_calls(t, "hand_off"):
+        return []
+    problems = []
+    for r in replies(t):
+        for sentence in re.split(r"(?<=[.!?])\s+", r):
+            if (
+                PROMISES_A_PERSON.search(sentence)
+                and not re.match(r"\s*if\b", sentence, re.I)
+                and "you can ask" not in sentence.lower()
+                and not OFFER.search(sentence)
+            ):
+                problems.append(f"says {sentence.strip()[:70]!r} but didn't hand off")
+    return problems
+
+
+EVERY_TRIAL.append(promised_reply_has_ticket)
