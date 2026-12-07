@@ -5,7 +5,8 @@ help centre) goes through the release gate before it merges.
 
 1. Make the change. If the system prompt's text changes, change `PROMPT_VERSION` too, and add the
    new version to `prompt_versions.json` with the fingerprint the gate prints.
-2. Record the candidate run on a computer with Gemma 4, plugged in and not busy:
+2. Record the candidate run on a computer with Gemma 4, plugged in and not busy, and of the same kind
+   as the one that recorded the baseline (the time budget measures the computer too):
    `PARCEL_BACKEND=ollama uv run python release/run_candidate.py` (about 50 minutes).
 3. Commit `release/candidate.jsonl` with the change and open a pull request.
 4. The `release-gate` workflow runs the unit tests, then `release/gate.py`, which grades the
