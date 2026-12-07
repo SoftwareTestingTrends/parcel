@@ -11,7 +11,8 @@ help centre) goes through the release gate before it merges.
 4. The `release-gate` workflow runs the unit tests, then `release/gate.py`, which grades the
    candidate against `release/baseline.jsonl` and fails the check if a rule blocks. The report is
    on the workflow run's summary page.
-5. When a change ships, its candidate run becomes the new `baseline.jsonl`.
+5. When a change ships, its candidate run becomes the new `baseline.jsonl`. Move the old baseline to
+   `release/past/`, named with its prompt version and the date it was recorded.
 
 ## The rules
 
