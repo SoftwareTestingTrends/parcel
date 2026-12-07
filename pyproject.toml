@@ -37,3 +37,6 @@ extend-exclude = ["course"]  # course files are teaching material, kept as recor
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/parcel/web/pages.py" = ["E501"]  # HTML templates read better unbroken

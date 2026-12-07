@@ -61,8 +61,16 @@ def _end_state(end: dict) -> str:
 
 def format_trace(trace: dict, number: int, total: int) -> str:
     """Turn one saved conversation into readable lines."""
+    # Recorded runs name their conversations (c062, or a case and trial), so show the name
+    # too: it's what notes and lessons use to point at one conversation.
+    if "conversation" in trace:
+        name = f" ({trace['conversation']})"
+    elif "case" in trace:
+        name = f" ({trace['case']} trial {trace.get('trial', '?')})"
+    else:
+        name = ""
     header = (
-        f"── conversation {number} of {total} · {trace['backend']} {trace['model']}"
+        f"── conversation {number} of {total}{name} · {trace['backend']} {trace['model']}"
         f" · prompt {trace['prompt_version']} ──"
     )
     lines = [header]
