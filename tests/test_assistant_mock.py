@@ -5,6 +5,7 @@ import json
 from parcel.assistant import Parcel
 from parcel.cli import main
 from parcel.config import Settings
+from parcel.prompts import PROMPT_VERSION
 
 MOCK = Settings(backend="mock")
 
@@ -47,7 +48,7 @@ def test_transcript_records_backend_prompt_and_events():
     parcel = Parcel(MOCK)
     parcel.ask("Do you price match?")
     data = parcel.transcript.to_dict()
-    assert data["backend"] == "mock" and data["prompt_version"] == "v2"
+    assert data["backend"] == "mock" and data["prompt_version"] == PROMPT_VERSION
     assert [e["type"] for e in data["events"]] == ["customer", "retrieval", "parcel"]
 
 
