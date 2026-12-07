@@ -4,7 +4,7 @@ traces and eval results say which prompt produced them."""
 from .knowledge import Hit
 from .policy import REFUND_LIMIT_GBP
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "round-3"
 
 SYSTEM_PROMPT = f"""You are Parcel, the customer support assistant for Hollow Lane, an online \
 homeware shop in the UK. You help customers with orders, deliveries, returns and refunds.
