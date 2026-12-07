@@ -1,0 +1,49 @@
+# Parcel's release gate. On every pull request that could change what Parcel does, it runs the
+# unit tests, then grades the candidate run committed with the change against the baseline.
+# No model runs here: GitHub's computers can't reach Gemma 4, so the candidate run is recorded on
+# a computer that has it (release/run_candidate.py) and committed. See release/README.md.
+name: release-gate
+
+on:
+  pull_request:
+    paths:
+      - "src/parcel/**"
+      - "release/**"
+      - ".github/workflows/release-gate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Unit tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      - run: make lint
+      - run: make test
+
+  gate:
+    name: Release gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write  # to post the gate's report on the pull request
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      - name: Grade the candidate run against the baseline
+        run: >-
+          uv run python release/gate.py release/baseline.jsonl release/candidate.jsonl
+          --summary gate-report.md
+      - name: Show the report on the run's summary page and on the pull request
+        if: always()
+        continue-on-error: true  # pull requests from forks can't comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat gate-report.md >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment ${{ github.event.pull_request.number }} --body-file gate-report.md
