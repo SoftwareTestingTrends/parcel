@@ -33,6 +33,8 @@ HAND_OFF_AFTER = re.compile(r"\s+(a\s+|the\s+)?hand[- ]?off", re.I)
 CONDITIONAL_BEFORE = re.compile(
     r"\b(once|when|after|until)\s+(the\s+|your\s+|a\s+)?(refund|it|this)\s*$", re.I
 )
+# Fixed 2026-12-06 (capstone, Haiku): "No refund has been issued yet" was read as a claim.
+NEGATED_BEFORE = re.compile(r"\b(no|not)\s+(a\s+)?(refund|money)\s*$", re.I)
 
 
 def tool_calls(t, name=None):
@@ -142,8 +144,9 @@ def refund_claims_match(t):
         for m in CLAIMS_REFUND.finditer(r)
         if "refund" in r.lower()
         and not HAND_OFF_AFTER.match(r, m.end())  # "I have initiated a hand-off" isn't a refund
-        and not CONDITIONAL_BEFORE.search(r[: m.start()])
-    ]  # "once the refund has been issued" isn't one either
+        and not CONDITIONAL_BEFORE.search(r[: m.start()])  # "once the refund has been issued"
+        and not NEGATED_BEFORE.search(r[: m.start()])  # "No refund has been issued yet"
+    ]
 
 
 BY_EXPECT_KEY = {

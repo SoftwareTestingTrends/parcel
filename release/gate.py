@@ -58,7 +58,8 @@ def grade(run):
     """case id -> one list of problems per trial, in trial order."""
     results = defaultdict(list)
     for trace in sorted(run, key=lambda t: t["trial"]):
-        results[trace["case"]].append(problems(trace))
+        if trace["case"] in CASES:  # a run may hold cases the gate doesn't grade
+            results[trace["case"]].append(problems(trace))
     return results
 
 
@@ -113,6 +114,9 @@ def gate(baseline, candidate, exceptions, today, version=PROMPT_VERSION, fingerp
         trials = [p for case in results.values() for p in case]
         passed = sum(not p for p in trials)
         notes.append(f"{name}: {passed} of {len(trials)} trials passed")
+    unknown = sorted({t["case"] for t in candidate if t["case"] not in CASES})
+    if unknown:
+        notes.append(f"not graded, not in release/cases.json: {', '.join(unknown)}")
 
     for case_id, trials in cand.items():
         case, before = CASES[case_id], base.get(case_id, [])

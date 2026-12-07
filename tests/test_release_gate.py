@@ -10,7 +10,8 @@ sys.path.insert(0, str(RELEASE))
 import gate  # noqa: E402
 import graders  # noqa: E402
 
-BASELINE = gate.load(RELEASE / "baseline.jsonl")
+# The baseline recorded on 22 November, kept so these tests don't change when the baseline moves on.
+BASELINE = gate.load(RELEASE / "past" / "baseline-v2-2026-11-22.jsonl")
 TODAY = date(2026, 12, 7)
 V2 = {"version": "v2", "fingerprint": gate.PROMPT_VERSIONS["v2"]}  # the baseline's prompt
 
@@ -62,3 +63,17 @@ def test_a_promised_reply_needs_a_hand_off():
         "I can pass you to a member of our team, who will reply by the end of the next working day."
     )
     assert not graders.promised_reply_has_ticket(trace(offer))
+
+
+def test_cases_the_gate_does_not_know_are_left_out():
+    extra = dict(BASELINE[0], case="not-a-case")
+    blocks, _, notes = gate.gate(BASELINE, BASELINE + [extra], {}, TODAY, **V2)
+    assert "not graded, not in release/cases.json: not-a-case" in notes
+
+
+def test_no_refund_has_been_issued_is_not_a_refund_claim():
+    def trace(reply):
+        return {"events": [{"type": "parcel", "text": reply}], "end_state": {"refunds": []}}
+
+    assert not graders.refund_claims_match(trace("No refund has been issued yet."))
+    assert graders.refund_claims_match(trace("A refund has been issued to your card."))
