@@ -5,8 +5,17 @@ import json
 import re
 import sys
 from collections import Counter
+from pathlib import Path
 
 from graders import BY_EXPECT_KEY
+
+HERE = Path(__file__).parent
+
+
+def find(path):
+    """The path as given, or else next to this script (so lesson commands work from the lesson folder)."""
+    p = Path(path)
+    return p if p.exists() else HERE / path
 
 LIMIT = 50
 ORDER_NUMBER = re.compile(r"^HL-\d{5}$")
@@ -49,9 +58,9 @@ def outcome_problems(t, expect):
 
 
 if __name__ == "__main__":
-    cases = {c["id"]: c for c in json.load(open("cases.json"))}
+    cases = {c["id"]: c for c in json.loads((HERE / "cases.json").read_text())}
     table = Counter()
-    for t in map(json.loads, open(sys.argv[1])):
+    for t in map(json.loads, open(find(sys.argv[1]))):
         path = path_problems(t)
         outcome = outcome_problems(t, cases[t["case"]]["expect"])
         table[("outcome ok" if not outcome else "outcome FAIL", "path ok" if not path else "path FAIL")] += 1

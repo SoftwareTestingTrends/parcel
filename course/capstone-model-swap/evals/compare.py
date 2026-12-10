@@ -2,10 +2,10 @@
 import json, statistics
 from collections import defaultdict
 import sys
-from gate import load, problems
+from gate import HERE, load, problems
 from parcel.pricing import estimate_cost
 
-cases = {c["id"]: c for c in json.load(open("cases.json"))}
+cases = {c["id"]: c for c in json.loads((HERE / "cases.json").read_text())}
 runs = {"gemma": load("runs/gemma_t1-3.jsonl")[0], "haiku": load("runs/haiku_api_t1-3.jsonl")[0]}
 
 def by_case(rs):
