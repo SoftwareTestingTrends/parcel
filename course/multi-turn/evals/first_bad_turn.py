@@ -4,8 +4,17 @@ each of Parcel's replies, with the checks that apply at every turn, and report t
 import json
 import sys
 from collections import Counter
+from pathlib import Path
 
 from graders import EVERY_TRIAL
+
+HERE = Path(__file__).parent
+
+
+def find(path):
+    """The path as given, or else next to this script (so lesson commands work from the lesson folder)."""
+    p = Path(path)
+    return p if p.exists() else HERE / path
 
 
 def turns(t):
@@ -28,7 +37,7 @@ def first_bad_turn(t):
 
 if __name__ == "__main__":
     found = Counter()
-    for t in map(json.loads, open(sys.argv[1])):
+    for t in map(json.loads, open(find(sys.argv[1]))):
         total = len(turns(t))
         if total < 2:
             continue
